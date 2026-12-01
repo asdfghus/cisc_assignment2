@@ -1,0 +1,81 @@
+def can_divide(A, K, limit):
+    # Determine whether the array can be divided into at most K blocks such that no block has a sum greater than 'limit'.
+
+    # We start with one block.
+    blocks = 1
+
+    # Running sum of the current block.
+    current_sum = 0
+
+    for num in A:
+
+        # If adding this number would exceed the allowed block sum, start a new block.
+        if current_sum + num > limit:
+
+            blocks += 1
+            current_sum = num
+
+            # If we need more than K blocks,this limit is too small.
+            if blocks > K:
+                return False
+
+        else:
+            # Safe to keep adding to current block.
+            current_sum += num
+
+    # Successfully divided the array using K or fewer blocks.
+    return True
+
+
+def solution(K, M, A):
+    """
+    Return the minimal large sum.
+
+    K = number of blocks
+    M = maximum element value (not actually needed)
+    A = input array
+    """
+
+    # The answer cannot be smaller than the largest element in the array.
+    left = max(A)
+
+    # The answer cannot be larger than the sum of the entire array.
+    right = sum(A)
+
+    # Worst-case answer initially.
+    answer = right
+
+    # Binary search on the answer.
+    while left <= right:
+
+        mid = (left + right) // 2
+
+        # Check if this maximum block sum works.
+        if can_divide(A, K, mid):
+
+            # Valid solution found.
+            answer = mid
+
+            # Try finding an even smaller answer.
+            right = mid - 1
+
+        else:
+            # Mid is too small.
+            # Need larger block sums.
+            left = mid + 1
+
+    return answer
+
+
+# TEST CASE FROM THE QUESTION
+
+K = 3
+M = 5
+A = [2, 1, 5, 1, 2, 2, 2]
+
+result = solution(K, M, A)
+
+print("K =", K)
+print("M =", M)
+print("A =", A)
+print("Minimal Large Sum =", result)
