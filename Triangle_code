@@ -1,1 +1,39 @@
+def solution(A):
+    
+    #  Returns 1 if a triangular triplet exists.
+    #  Returns 0 otherwise.
+    
 
+    # Need at least 3 numbers to form a triangle
+    if len(A) < 3:
+        return 0
+
+    # Sort the array
+    A.sort()
+
+    # Check consecutive triplets
+    for i in range(len(A) - 2):
+
+        if A[i] + A[i + 1] > A[i + 2]:
+            return 1
+
+    return 0
+
+
+# TEST CASES
+
+test1 = [10, 2, 5, 1, 8, 20]
+print("Test 1:", solution(test1))
+# Expected: 1
+
+test2 = [10, 50, 5, 1]
+print("Test 2:", solution(test2))
+# Expected: 0
+
+test3 = [5, 6, 7]
+print("Test 3:", solution(test3))
+# Expected: 1
+
+test4 = [1, 2, 3]
+print("Test 4:", solution(test4))
+# Expected: 0
