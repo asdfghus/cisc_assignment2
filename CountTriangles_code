@@ -1,1 +1,54 @@
+def solution(A):
+    """
+    Return the minimum value of:
+    |A[P] + A[Q]|
 
+    where:
+    0 <= P <= Q < N
+    """
+
+    # Sort the array so that
+    # negatives are on the left
+    # and positives are on the right.
+    A.sort()
+
+    # Start with a very large answer.
+    min_abs = float('inf')
+
+    # Two-pointer setup.
+    left = 0
+    right = len(A) - 1
+
+    # Use <= because P and Q
+    # are allowed to be the same index.
+    while left <= right:
+
+        # Current pair sum.
+        current_sum = A[left] + A[right]
+
+        # Absolute value of the sum.
+        current_abs = abs(current_sum)
+
+        # Update smallest answer found so far.
+        min_abs = min(min_abs, current_abs)
+
+        # If sum is negative,
+        # move left pointer to increase the sum.
+        if current_sum < 0:
+            left += 1
+
+        # If sum is positive or zero,
+        # move right pointer to decrease the sum.
+        else:
+            right -= 1
+
+    return min_abs
+
+#test case
+
+A = [-2, 3]
+print("Expected: 1")
+print("Actual:", solution(A))
+A = [5]
+print("Expected: 10")
+print("Actual:", solution(A))
