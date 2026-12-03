@@ -1,1 +1,73 @@
+def solution(A):
+    """
+    Finds the minimum possible value of |A[P] + A[Q]|
+    where 0 <= P <= Q < len(A).
+
+    Returns:
+        int: The minimum absolute sum of any valid pair.
+    """
+
+    # Sort the array so negatives are on the left  and positives are on the right.
+    A.sort()
+
+    # Start with a very large value. Any real answer we find will be smaller.
+    min_abs = float('inf')
+
+    # Two-pointer approach: left starts at the smallest value, right starts at the largest value
+    left = 0
+    right = len(A) - 1
+
+    # Use <= because P and Q are allowed to be the same index.
+    while left <= right:
+
+        # Calculate the sum of the current pair.
+        current_sum = A[left] + A[right]
+
+        # Find its absolute value.
+        current_abs = abs(current_sum)
+
+        # Update the best answer if this pair produces a smaller absolute sum.
+        if current_abs < min_abs:
+            min_abs = current_abs
+
+        # If the sum is negative, we need a larger value to move the sum closer to zero.
+        if current_sum < 0:
+            left += 1
+
+        # If the sum is positive (or zero), move the right pointer left to reduce the sum.
+        else:
+            right -= 1
+
+    return min_abs
+
+
+# TEST CASES
+
+A1 = [1, 4, -3]
+print("Test 1")
+print("Array:", A1)
+print("Expected: 1")
+print("Actual:", solution(A1))
+print()
+
+A2 = [-8, 4, 5, -10, 3]
+print("Test 2")
+print("Array:", A2)
+print("Expected: 3")
+print("Actual:", solution(A2))
+print()
+
+A3 = [5]
+print("Test 3")
+print("Array:", A3)
+print("Expected: 10")
+print("Actual:", solution(A3))
+print()
+
+A4 = [-5]
+print("Test 4")
+print("Array:", A4)
+print("Expected: 10")
+print("Actual:", solution(A4))
+print()
 
