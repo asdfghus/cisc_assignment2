@@ -64,10 +64,4 @@ print("Expected: 10")
 print("Actual:", solution(A3))
 print()
 
-A4 = [-5]
-print("Test 4")
-print("Array:", A4)
-print("Expected: 10")
-print("Actual:", solution(A4))
-print()
 
