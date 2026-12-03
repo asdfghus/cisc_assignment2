@@ -1,1 +1,50 @@
+def solution(A):
+    """
+    Returns the number of distinct absolute values
+    in the sorted array A.
+    """
 
+    # Store unique absolute values
+    absolute_values = set()
+
+    # Convert each number to its absolute value and add it to the set
+    for num in A:
+        absolute_values.add(abs(num))
+
+    # Return the number of unique values
+    return len(absolute_values)
+
+
+# TEST
+
+
+A = [-5, -3, -1, 0, 3, 6]
+
+print("Expected: 5")
+print("Actual:", solution(A))
+
+print()
+
+
+
+A = [-1, 1, 1]
+
+print("Expected: 1")
+print("Actual:", solution(A))
+
+print()
+
+
+A = [-2, -2, 2, 2]
+
+print("Expected: 1")
+print("Actual:", solution(A))
+
+print()
+
+
+
+A = [0]
+
+print("Expected: 1")
+print("Actual:", solution(A))
